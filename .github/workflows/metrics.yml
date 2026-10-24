@@ -3,7 +3,12 @@ name: Generate profile metrics
 on:
   schedule:
     - cron: "0 0 * * *"   # daily at midnight UTC
-  workflow_dispatch:        # lets you trigger it manually from the Actions tab
+  workflow_dispatch:        # manual trigger from the Actions tab
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/metrics.yml"
 
 jobs:
   isocalendar:
@@ -16,6 +21,7 @@ jobs:
           filename: metrics.isocalendar.svg
           token: ${{ secrets.METRICS_TOKEN }}
           base: ""
+          config_timezone: Asia/Kolkata
           plugin_isocalendar: yes
           plugin_isocalendar_duration: half-year
 
@@ -30,6 +36,9 @@ jobs:
           token: ${{ secrets.METRICS_TOKEN }}
           base: header, activity, community, repositories, metadata
           config_timezone: Asia/Kolkata
+          plugin_lines: yes
+          plugin_followup: yes
+          plugin_followup_sections: repositories
 
   languages:
     runs-on: ubuntu-latest
@@ -41,7 +50,10 @@ jobs:
           filename: metrics.languages.svg
           token: ${{ secrets.METRICS_TOKEN }}
           base: ""
+          config_timezone: Asia/Kolkata
           plugin_languages: yes
           plugin_languages_analysis_timeout: 15
           plugin_languages_threshold: 2%
           plugin_languages_limit: 8
+          plugin_languages_sections: most-used, recently-used
+          plugin_languages_details: bytes-size, percentage
