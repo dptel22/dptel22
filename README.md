@@ -103,7 +103,7 @@ I design, train, and deploy applied machine learning systems with a focus on **c
       <td>Real-time telemetry anomaly isolation + automated cluster remediation (MIT-BLR Hackathon)</td>
     </tr>
     <tr>
-      <td><strong>RoBoat</strong></td>
+      <td><a href="https://github.com/dptel22/Cubesat"><strong>RoBoat</strong></td>
       <td>Autonomous Marine Robotics</td>
       <td><code>YOLOv11n</code> trained on <code>TACO</code> & <code>FloW</code> datasets</td>
       <td>Raspberry Pi 5 · Hailo-8L NPU · OpenCV · Roboflow</td>
